@@ -10,7 +10,7 @@ const Footer = () => {
         alt="NuBLog"
         style={{ width: "100px", height: "30px" }}
       />
-      <p className="text-sm text-white">© 2025 NuBlog. All rights reserved.</p>
+      <p className="text-sm text-white">© {new Date().getFullYear()} NuBlog. All rights reserved.</p>
       <div className="flex gap-4">
         <a
           href="https://www.facebook.com/"
