@@ -1,8 +1,7 @@
 import jwt from "jsonwebtoken";
+import AdminModel from "../models/AdminModel.js";
 
-const REFRESH_SECRET = process.env.REFRESH_SECRET;
-
-export default function verifyRefreshToken(req, res, next) {
+export default async function verifyRefreshToken(req, res, next) {
   const refreshToken = req.cookies?.refreshToken;
 
   if (!refreshToken) {
@@ -12,7 +11,20 @@ export default function verifyRefreshToken(req, res, next) {
   }
 
   try {
-    const decoded = jwt.verify(refreshToken, REFRESH_SECRET);
+    const decoded = jwt.verify(refreshToken, process.env.REFRESH_SECRET);
+    if (decoded.purpose !== "refresh" || !decoded.adminId) {
+      return res
+        .status(403)
+        .json({ success: false, msg: "Invalid Refresh Token" });
+    }
+
+    const admin = await AdminModel.findById(decoded.adminId).lean();
+    if (!admin || (admin.tokenVersion ?? 0) !== (decoded.tokenVersion ?? 0)) {
+      return res
+        .status(401)
+        .json({ success: false, msg: "Refresh Token has been revoked" });
+    }
+
     req.adminId = decoded.adminId;
     next();
   } catch (error) {

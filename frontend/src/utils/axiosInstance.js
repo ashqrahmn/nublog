@@ -11,10 +11,20 @@ const axiosInstance = axios.create({
   withCredentials: true,
 });
 
+let inMemoryAccessToken = null;
+let refreshPromise = null;
+
+export const setAccessToken = (token) => {
+  inMemoryAccessToken = token || null;
+};
+
+export const clearAccessToken = () => {
+  inMemoryAccessToken = null;
+};
+
 axiosInstance.interceptors.request.use((config) => {
-  const accessToken = localStorage.getItem("adminToken");
-  if (accessToken && config.url.startsWith("/admin")) {
-    config.headers.Authorization = `Bearer ${accessToken}`;
+  if (inMemoryAccessToken) {
+    config.headers.Authorization = `Bearer ${inMemoryAccessToken}`;
   }
   return config;
 });
@@ -29,25 +39,35 @@ axiosInstance.interceptors.response.use(
     const originalRequest = error.config;
 
     if (error.response.status === 401 && !originalRequest._retry) {
-      if (originalRequest.url.includes("/admin/login")) {
+      if (
+        originalRequest.url.includes("/admin/login") ||
+        originalRequest.url.includes("/admin/refresh")
+      ) {
         return Promise.reject(error);
       }
 
       originalRequest._retry = true;
 
       try {
-        const { data } = await axios.post(
-          `${BASE_URL}/admin/refresh`,
-          {},
-          { withCredentials: true }
-        );
-        localStorage.setItem("adminToken", data.accessToken);
-        originalRequest.headers["Authorization"] = `Bearer ${data.accessToken}`;
+        if (!refreshPromise) {
+          refreshPromise = axios
+            .post(`${BASE_URL}/admin/refresh`, {}, { withCredentials: true })
+            .then(({ data }) => {
+              setAccessToken(data.accessToken);
+              return data.accessToken;
+            })
+            .finally(() => {
+              refreshPromise = null;
+            });
+        }
+
+        const newToken = await refreshPromise;
+        originalRequest.headers["Authorization"] = `Bearer ${newToken}`;
         return axiosInstance(originalRequest);
       } catch (refreshError) {
-        console.error("Refresh token failed:", refreshError);
-        localStorage.clear();
+        clearAccessToken();
         window.location.href = "/admin/login";
+        return Promise.reject(refreshError);
       }
     }
 

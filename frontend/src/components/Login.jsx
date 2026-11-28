@@ -1,7 +1,7 @@
 import { useState, useRef } from "react";
 import { toast } from "react-toastify";
 import { FaRegEye, FaRegEyeSlash } from "react-icons/fa6";
-import axiosInstance from "../utils/axiosInstance";
+import axiosInstance, { setAccessToken } from "../utils/axiosInstance";
 
 const Login = ({ onClose, onLoginSuccess }) => {
   const [username, setUsername] = useState("");
@@ -31,8 +31,7 @@ const Login = ({ onClose, onLoginSuccess }) => {
       });
 
       if (response.data.success) {
-        localStorage.setItem("adminToken", response.data.accessToken);
-        console.log(response.data.msg);
+        setAccessToken(response.data.accessToken);
         onLoginSuccess();
       } else {
         toast.error(response.data.msg);

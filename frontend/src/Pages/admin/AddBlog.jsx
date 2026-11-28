@@ -132,10 +132,8 @@ const AddBlog = () => {
     formData.append("image", image);
 
     try {
-      const token = localStorage.getItem("adminToken");
       const response = await axiosInstance.post("/blog", formData, {
         headers: {
-          Authorization: `Bearer ${token}`,
           "Content-Type": "multipart/form-data",
         },
       });

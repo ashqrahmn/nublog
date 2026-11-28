@@ -42,13 +42,6 @@ const Settings = () => {
     setIsLoading(true);
 
     try {
-      const token = localStorage.getItem("adminToken");
-      if (!token) {
-        toast.error("You are not authenticated.");
-        setIsLoading(false);
-        return;
-      }
-
       if (image) {
         try {
           const formData = new FormData();
@@ -57,7 +50,6 @@ const Settings = () => {
 
           const res = await axiosInstance.post("/upload-image", formData, {
             headers: {
-              Authorization: `Bearer ${token}`,
               "Content-Type": "multipart/form-data",
             },
             timeout: 30000,
@@ -91,15 +83,10 @@ const Settings = () => {
         }
 
         try {
-          const res = await axiosInstance.post(
-            "/update-password",
-            { currentPassword, newPassword },
-            {
-              headers: {
-                Authorization: `Bearer ${token}`,
-              },
-            }
-          );
+          const res = await axiosInstance.post("/update-password", {
+            currentPassword,
+            newPassword,
+          });
 
           if (!res.data?.success) {
             toast.error(res.data?.msg || "Failed to update password");

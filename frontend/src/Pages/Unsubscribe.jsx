@@ -17,7 +17,11 @@ const Unsubscribe = () => {
       return;
     }
 
-    fetch(`${import.meta.env.VITE_BASE_URL}/unsubscribe?token=${token}`)
+    fetch(`${import.meta.env.VITE_BASE_URL}/unsubscribe`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ token }),
+    })
       .then((res) => res.json())
       .then((data) => {
         setMessage(data.message);

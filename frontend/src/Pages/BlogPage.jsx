@@ -6,6 +6,7 @@ import {
   FaWhatsapp,
 } from "react-icons/fa";
 import { RiTwitterXLine } from "react-icons/ri";
+import DOMPurify from "dompurify";
 import Footer from "../components/Footer";
 import axiosInstance from "../utils/axiosInstance";
 import Nublog from "../assets/Nublog.png";
@@ -97,7 +98,7 @@ const BlogPage = () => {
 
         <div
           className="blog-content"
-          dangerouslySetInnerHTML={{ __html: data.description }}
+          dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(data.description) }}
         />
 
         <p className="text-black font-semibold my-4">

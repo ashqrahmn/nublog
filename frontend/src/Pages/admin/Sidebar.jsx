@@ -5,7 +5,7 @@ import { TfiEmail } from "react-icons/tfi";
 import { IoLogOutOutline } from "react-icons/io5";
 import { IoSettingsOutline } from "react-icons/io5";
 import { MdList } from "react-icons/md";
-import axiosInstance from "../../utils/axiosInstance";
+import axiosInstance, { clearAccessToken } from "../../utils/axiosInstance";
 import Nublog from "../../assets/Nublog.png";
 
 const Sidebar = ({ className = "", closeSidebar }) => {
@@ -20,12 +20,11 @@ const Sidebar = ({ className = "", closeSidebar }) => {
   const handleLogout = async () => {
     try {
       await axiosInstance.post("/admin/logout");
-      localStorage.removeItem("adminToken");
-      if (closeSidebar) closeSidebar();
-      navigate("/admin/login");
     } catch (error) {
       console.error("Logout error:", error);
-      localStorage.removeItem("adminToken");
+    } finally {
+      clearAccessToken();
+      if (closeSidebar) closeSidebar();
       navigate("/admin/login");
     }
   };

@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useNavigate, Outlet } from "react-router-dom";
 import { ToastContainer } from "react-toastify";
 import { IoMdMenu } from "react-icons/io";
-import axiosInstance from "../../utils/axiosInstance";
+import axiosInstance, { clearAccessToken } from "../../utils/axiosInstance";
 import Sidebar from "./Sidebar";
 
 const Dashboard = () => {
@@ -17,26 +17,17 @@ const Dashboard = () => {
 
   useEffect(() => {
     const loadAdminData = async () => {
-      const token = localStorage.getItem("adminToken");
-      if (!token) {
-        navigate("/admin/login");
-        return;
-      }
-
       try {
-        const response = await axiosInstance.get("/admin", {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        });
+        const response = await axiosInstance.get("/admin");
         if (response.data?.success) {
           setAdminData(response.data.admin);
           setIsAuthenticated(true);
         } else {
+          clearAccessToken();
           navigate("/admin/login");
         }
       } catch (error) {
-        localStorage.clear();
+        clearAccessToken();
         navigate("/admin/login");
       } finally {
         setIsLoading(false);

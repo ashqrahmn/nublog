@@ -26,16 +26,9 @@ const AddCategory = () => {
     if (!newCategory.trim()) return;
 
     try {
-      const token = localStorage.getItem("adminToken");
       const res = await axiosInstance.post("/category", {
         name: newCategory.trim(),
-      },
-      {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        }
-    );
+      });
       if (res.data.success) {
         toast.success("Category added successfully");
         setNewCategory("");
@@ -50,13 +43,7 @@ const AddCategory = () => {
 
   const handleDelete = async (id) => {
     try {
-      const token = localStorage.getItem("adminToken");
-      const res = await axiosInstance.delete(`/category?id=${id}`,
-        {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-      });
+      const res = await axiosInstance.delete(`/category?id=${id}`);
       if (res.data.success) {
         toast.success("Category deleted successfully");
         fetchCategories();
