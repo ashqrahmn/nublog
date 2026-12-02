@@ -111,8 +111,8 @@ const Settings = () => {
   };
 
   return (
-    <div className="flex justify-center items-start pt-6 pb-10 px-4">
-      <div className="w-full max-w-md mx-auto mt-4 p-6 bg-white rounded shadow-lg">
+    <div className="flex justify-center items-start pt-3 pb-4 sm:pt-6 sm:pb-8 px-4">
+      <div className="w-full max-w-md mx-auto mt-1 sm:mt-4 p-4 sm:p-6 bg-white rounded shadow-lg">
         <h1 className="text-2xl font-semibold text-gray-700 mb-6 ">Settings</h1>
         <form onSubmit={handleSubmit} className="space-y-6">
           <div>

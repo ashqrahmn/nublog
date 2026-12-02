@@ -38,9 +38,9 @@ const Subscription = () => {
   return (
     <div className='flex-1 pt-5 px-5 sm:pt-12 sm:pl-16'>
       <h1 className='text-xl font-semibold text-gray-700 mb-4'>All Subscriptions</h1>
-      <div className='relative h-[70vh] max-w-[850px] overflow-x-auto border border-gray-300 rounded-lg shadow-sm'>
+      <div className='relative max-h-[calc(100dvh-160px)] sm:max-h-[calc(100dvh-210px)] max-w-[850px] overflow-x-auto overflow-y-auto border border-gray-300 rounded-lg shadow-sm'>
         <table className='w-full text-sm text-gray-700'>
-          <thead className='text-xs text-white uppercase bg-bangladesh-green'>
+          <thead className='sticky top-0 z-10 text-xs text-white uppercase bg-bangladesh-green'>
             <tr>
               <th className='px-6 py-4 text-left'>Email</th>
               <th className='px-6 py-4 text-left hidden sm:table-cell'>Date</th>

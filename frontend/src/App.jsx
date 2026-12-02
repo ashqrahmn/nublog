@@ -22,7 +22,7 @@ import Settings from "./Pages/admin/Settings";
 import Unsubscribe from "./Pages/Unsubscribe";
 
 const MainLayout = ({ children }) => (
-  <div className="min-h-screen flex flex-col">
+  <div className="min-h-dvh flex flex-col">
     <Header />
     <main className="flex-grow">{children}</main>
     <Footer />
@@ -117,10 +117,10 @@ const AppContent = () => {
       <Modal
         isOpen={isOpen}
         onRequestClose={closeModal}
-        overlayClassName="fixed inset-0 backdrop-blur-[4px] bg-black/30 flex items-center justify-center z-50"
-        className="outline-none"
+        overlayClassName="fixed inset-0 backdrop-blur-[4px] bg-black/30 flex items-center justify-center px-4 z-50"
+        className="outline-none w-full max-w-lg"
       >
-        <div className="bg-white p-6 rounded-lg w-full max-w-lg relative">
+        <div className="bg-white p-4 sm:p-6 rounded-lg w-full relative">
           <Login onClose={closeModal} onLoginSuccess={handleLoginSuccess} />
         </div>
       </Modal>

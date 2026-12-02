@@ -83,9 +83,9 @@ const AddCategory = () => {
         </div>
       </div>
 
-      <div className="relative h-[60vh] max-w-[850px] overflow-x-auto border border-gray-300 rounded-lg shadow-sm">
+      <div className="relative max-h-[calc(100dvh-235px)] sm:max-h-[calc(100dvh-280px)] max-w-[850px] overflow-x-auto overflow-y-auto border border-gray-300 rounded-lg shadow-sm">
         <table className="w-full text-sm text-gray-700">
-          <thead className="text-xs text-white uppercase bg-bangladesh-green">
+          <thead className="sticky top-0 z-10 text-xs text-white uppercase bg-bangladesh-green">
             <tr>
               <th className="px-6 py-4 text-left">Category Name</th>
               <th className="px-6 py-4 text-left">Action</th>
