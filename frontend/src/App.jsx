@@ -117,7 +117,7 @@ const AppContent = () => {
       <Modal
         isOpen={isOpen}
         onRequestClose={closeModal}
-        overlayClassName="fixed inset-0 backdrop-blur-[4px] bg-black/30 flex items-center justify-center px-4 z-50"
+        overlayClassName="fixed inset-0 backdrop-blur-[4px] bg-black/30 flex items-center justify-center px-4 z-50 overscroll-none"
         className="outline-none w-full max-w-sm"
       >
         <div className="bg-white p-4 sm:p-6 rounded-lg w-full relative">

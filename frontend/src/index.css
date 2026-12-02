@@ -14,6 +14,11 @@ body {
   background-color: #faf9f6;
 }
 
+html:has(body.ReactModal__Body--open),
+body.ReactModal__Body--open {
+  overflow: hidden;
+}
+
 .scrollbar-hide::-webkit-scrollbar {
   display: none;
 }
