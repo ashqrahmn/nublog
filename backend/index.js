@@ -57,6 +57,7 @@ const getRefreshCookieOptions = () => ({
 const authLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
   max: 10,
+  skipSuccessfulRequests: true,
   standardHeaders: true,
   legacyHeaders: false,
   message: { success: false, msg: "Too many attempts. Please try again later." },

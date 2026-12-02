@@ -25,23 +25,25 @@ const Sidebar = ({ className = "", closeSidebar }) => {
     } finally {
       clearAccessToken();
       if (closeSidebar) closeSidebar();
-      navigate("/admin/login");
+      navigate("/login");
     }
   };
 
   return (
     <div
-      className={`flex flex-col bg-light-green w-80 h-full text-bangladesh-green ${className}`}
+      className={`flex flex-col bg-light-green w-72 sm:w-80 max-w-[85vw] h-full text-bangladesh-green ${className}`}
     >
       <div className="flex items-center justify-center h-[80px] border border-bangladesh-green">
-  <img src={Nublog} alt="NuBlog" className="w-24 h-auto" />
-</div>
+        <Link to="/dashboard" onClick={handleClick}>
+          <img src={Nublog} alt="NuBlog" className="w-24 h-auto" />
+        </Link>
+      </div>
 
 
       <div className="flex-grow relative py-12 border border-bangladesh-green">
         <div className="w-[80%] absolute right-0 space-y-5">
           <Link
-            to="/admin/addblog"
+            to="/dashboard/add-post"
             onClick={handleClick}
             className="flex items-center border border-bangladesh-green gap-3 font-medium px-3 py-2 bg-white text-sm shadow-greenn whitespace-nowrap rounded"
           >
@@ -50,7 +52,7 @@ const Sidebar = ({ className = "", closeSidebar }) => {
           </Link>
 
           <Link
-            to="/admin/bloglist"
+            to="/dashboard/posts"
             onClick={handleClick}
             className="flex items-center border border-bangladesh-green gap-3 font-medium px-3 py-2 bg-white text-sm shadow-greenn whitespace-nowrap rounded"
           >
@@ -59,7 +61,7 @@ const Sidebar = ({ className = "", closeSidebar }) => {
           </Link>
 
           <Link
-            to="/admin/subscriptions"
+            to="/dashboard/subscribers"
             onClick={handleClick}
             className="flex items-center border border-bangladesh-green gap-3 font-medium px-3 py-2 bg-white text-sm shadow-greenn whitespace-nowrap rounded"
           >
@@ -68,7 +70,7 @@ const Sidebar = ({ className = "", closeSidebar }) => {
           </Link>
 
           <Link
-            to="/admin/category"
+            to="/dashboard/categories"
             onClick={handleClick}
             className="flex items-center border border-bangladesh-green gap-3 font-medium px-3 py-2 bg-white text-sm shadow-greenn whitespace-nowrap rounded"
           >
@@ -77,7 +79,7 @@ const Sidebar = ({ className = "", closeSidebar }) => {
           </Link>
 
           <Link
-            to="/admin/settings"
+            to="/dashboard/settings"
             onClick={handleClick}
             className="flex items-center border border-bangladesh-green gap-3 font-medium px-3 py-2 bg-white text-sm shadow-greenn whitespace-nowrap rounded"
           >

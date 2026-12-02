@@ -10,7 +10,7 @@ const AllBlogs = () => {
     try {
       const response = await axiosInstance.get("/blog");
       setBlogs(response.data.blogs);
-    } catch (error) {
+    } catch {
       toast.error("Failed to fetch blogs");
     }
   };
@@ -26,7 +26,7 @@ const AllBlogs = () => {
       } else {
         toast.error("Error deleting blog");
       }
-    } catch (error) {
+    } catch {
       toast.error("Request failed");
     }
   };
@@ -52,7 +52,7 @@ const AllBlogs = () => {
             </tr>
           </thead>
           <tbody>
-            {blogs.map((item, index) => (
+            {blogs.map((item) => (
               <BlogTable
                 key={item._id}
                 mongoId={item._id}

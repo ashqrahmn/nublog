@@ -60,7 +60,7 @@ const Login = ({ onClose, onLoginSuccess }) => {
   };
 
   return (
-    <div className="min-w-[320px] w-full p-4">
+    <div className="w-full max-w-md p-4">
       <button
         onClick={onClose}
         className="absolute top-2 right-5 text-2xl text-gray-400 hover:text-gray-900 cursor-pointer"

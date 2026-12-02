@@ -16,16 +16,16 @@ const BlogPage = () => {
   const [data, setData] = useState(null);
   const [currentUrl, setCurrentUrl] = useState("");
 
-  const fetchBlogData = async () => {
-    try {
-      const response = await axiosInstance.get(`/blog?id=${id}`);
-      setData(response.data);
-    } catch (error) {
-      console.error("Error fetching blog:", error);
-    }
-  };
-
   useEffect(() => {
+    const fetchBlogData = async () => {
+      try {
+        const response = await axiosInstance.get(`/blog?id=${id}`);
+        setData(response.data);
+      } catch (error) {
+        console.error("Error fetching blog:", error);
+      }
+    };
+
     fetchBlogData();
     if (typeof window !== "undefined") {
       setCurrentUrl(window.location.href);
@@ -111,46 +111,31 @@ const BlogPage = () => {
             )}`}
             target="_blank"
             rel="noopener noreferrer"
+            aria-label="Share on Facebook"
             className="bg-white rounded-full p-2 w-10 h-10 flex items-center justify-center shadow-md"
           >
             <FaFacebookF className="text-bangladesh-green" />
           </a>
 
           <a
-            href={`twitter://post?message=${encodeURIComponent(
-              data.title
-            )}%20${encodeURIComponent(currentUrl)}`}
-            onClick={(e) => {
-              if (!/Android|iPhone|iPad/i.test(navigator.userAgent)) {
-                e.preventDefault();
-                window.open(
-                  `https://twitter.com/intent/tweet?url=${encodeURIComponent(
-                    currentUrl
-                  )}&text=${encodeURIComponent(data.title)}`,
-                  "_blank"
-                );
-              }
-            }}
+            href={`https://x.com/intent/tweet?url=${encodeURIComponent(
+              currentUrl
+            )}&text=${encodeURIComponent(data.title)}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Share on X"
             className="bg-white rounded-full p-2 w-10 h-10 flex items-center justify-center shadow-md"
           >
             <RiTwitterXLine className="text-bangladesh-green text-lg" />
           </a>
 
           <a
-            href={`whatsapp://send?text=${encodeURIComponent(
+            href={`https://api.whatsapp.com/send?text=${encodeURIComponent(
               `${data.title} ${currentUrl}`
             )}`}
-            onClick={(e) => {
-              if (!/Android|iPhone|iPad/i.test(navigator.userAgent)) {
-                e.preventDefault();
-                window.open(
-                  `https://web.whatsapp.com/send?text=${encodeURIComponent(
-                    `${data.title} ${currentUrl}`
-                  )}`,
-                  "_blank"
-                );
-              }
-            }}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Share on WhatsApp"
             className="bg-white rounded-full p-2 w-10 h-10 flex items-center justify-center shadow-md"
           >
             <FaWhatsapp className="text-bangladesh-green text-lg" />
@@ -162,6 +147,7 @@ const BlogPage = () => {
             )}`}
             target="_blank"
             rel="noopener noreferrer"
+            aria-label="Share on LinkedIn"
             className="bg-white rounded-full p-2 w-10 h-10 flex items-center justify-center shadow-md"
           >
             <FaLinkedinIn className="text-bangladesh-green text-lg" />

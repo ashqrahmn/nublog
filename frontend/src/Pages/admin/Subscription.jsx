@@ -10,7 +10,7 @@ const Subscription = () => {
     try {
       const response = await axiosInstance.get('/email');
       setEmails(response.data.emails);
-    } catch (error) {
+    } catch {
       toast.error('Failed to fetch emails');
     }
   };
@@ -26,7 +26,7 @@ const Subscription = () => {
       } else {
         toast.error('Error deleting email');
       }
-    } catch (error) {
+    } catch {
       toast.error('Request failed');
     }
   };

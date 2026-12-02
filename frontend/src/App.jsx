@@ -42,7 +42,7 @@ const AppContent = () => {
   }, []);
 
   useEffect(() => {
-    if (location.pathname === "/admin/login") {
+    if (location.pathname === "/login") {
       setIsOpen(true);
     } else {
       setIsOpen(false);
@@ -51,14 +51,14 @@ const AppContent = () => {
 
   const closeModal = () => {
     setIsOpen(false);
-    if (location.pathname === "/admin/login") {
+    if (location.pathname === "/login") {
       navigate("/");
     }
   };
 
   const handleLoginSuccess = () => {
     setIsOpen(false);
-    navigate("/admin/");
+    navigate("/dashboard");
   };
 
   useEffect(() => {
@@ -105,11 +105,11 @@ const AppContent = () => {
             </MainLayout>
           }
         />
-        <Route path="/admin" element={<Dashboard />}>
-          <Route path="addblog" element={<AddBlog />} />
-          <Route path="bloglist" element={<AllBlogs />} />
-          <Route path="category" element={<AddCategory />} />
-          <Route path="subscriptions" element={<Subscription />} />
+        <Route path="/dashboard" element={<Dashboard />}>
+          <Route path="add-post" element={<AddBlog />} />
+          <Route path="posts" element={<AllBlogs />} />
+          <Route path="categories" element={<AddCategory />} />
+          <Route path="subscribers" element={<Subscription />} />
           <Route path="settings" element={<Settings />} />
         </Route>
       </Routes>

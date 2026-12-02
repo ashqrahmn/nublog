@@ -261,7 +261,7 @@ const AddBlog = () => {
             className="absolute bottom-full mb-1 w-full rounded border border-gray-300 bg-white shadow-lg z-10 animate-slide-up"
             role="listbox"
           >
-            {categories.map((cat, index) => (
+            {categories.map((cat) => (
               <div
                 key={cat._id}
                 role="option"

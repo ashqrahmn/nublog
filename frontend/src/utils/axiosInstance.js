@@ -22,6 +22,22 @@ export const clearAccessToken = () => {
   inMemoryAccessToken = null;
 };
 
+export const ensureAccessToken = async () => {
+  if (inMemoryAccessToken) return inMemoryAccessToken;
+  if (!refreshPromise) {
+    refreshPromise = axios
+      .post(`${BASE_URL}/admin/refresh`, {}, { withCredentials: true })
+      .then(({ data }) => {
+        setAccessToken(data.accessToken);
+        return data.accessToken;
+      })
+      .finally(() => {
+        refreshPromise = null;
+      });
+  }
+  return refreshPromise;
+};
+
 axiosInstance.interceptors.request.use((config) => {
   if (inMemoryAccessToken) {
     config.headers.Authorization = `Bearer ${inMemoryAccessToken}`;
@@ -66,7 +82,7 @@ axiosInstance.interceptors.response.use(
         return axiosInstance(originalRequest);
       } catch (refreshError) {
         clearAccessToken();
-        window.location.href = "/admin/login";
+        window.location.href = "/login";
         return Promise.reject(refreshError);
       }
     }
